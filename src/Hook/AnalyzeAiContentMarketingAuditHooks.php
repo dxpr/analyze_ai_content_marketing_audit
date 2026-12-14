@@ -2,17 +2,28 @@
 
 namespace Drupal\analyze_ai_content_marketing_audit\Hook;
 
+use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Link;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Url;
 use Drupal\views\ViewExecutable;
-use Drupal\Core\Hook\Attribute\Hook;
-use Drupal\Core\StringTranslation\StringTranslationTrait;
 
 /**
  * Hook implementations for analyze_ai_content_marketing_audit.
  */
 class AnalyzeAiContentMarketingAuditHooks {
   use StringTranslationTrait;
+
+  /**
+   * Constructs the hook implementations.
+   *
+   * @param \Drupal\Core\Session\AccountInterface $currentUser
+   *   The current user.
+   */
+  public function __construct(
+    protected AccountInterface $currentUser,
+  ) {}
 
   /**
    * Implements hook_views_color_scale_popover_alter().
@@ -59,7 +70,7 @@ class AnalyzeAiContentMarketingAuditHooks {
     // Add settings link to the content marketing audit view header.
     if ($view->id() === 'ai_content_marketing_audit_results' && $display_id === 'page_1') {
       // Build the settings link if user has permission.
-      $current_user = \Drupal::currentUser();
+      $current_user = $this->currentUser;
       if ($current_user->hasPermission('administer analyze')) {
         $settings_url = Url::fromRoute('analyze_ai_content_marketing_audit.settings');
         if ($settings_url->access()) {
@@ -68,7 +79,8 @@ class AnalyzeAiContentMarketingAuditHooks {
           $link['#attributes']['class'][] = 'button';
           $link['#attributes']['class'][] = 'button--small';
           $link['#attributes']['class'][] = 'button--primary';
-          // Add content before the view using attachment_before as render array.
+          // Add content before the view using attachment_before as a render
+          // array.
           $view->attachment_before = [
             '#type' => 'container',
             '#attributes' => [
