@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\analyze_ai_content_marketing_audit\Plugin\views\field;
 
+use Drupal\views\Attribute\ViewsField;
 use Drupal\views\Plugin\views\field\FieldPluginBase;
 use Drupal\views\ResultRow;
 use Drupal\Core\Form\FormStateInterface;
@@ -18,6 +19,7 @@ use Drupal\Component\Gettext\PoItem;
  *
  * @ViewsField("content_marketing_audit_score")
  */
+#[ViewsField("content_marketing_audit_score")]
 class ContentMarketingAuditScore extends FieldPluginBase {
   /**
    * The content marketing audit storage service.
