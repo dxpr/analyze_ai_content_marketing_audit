@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\analyze_ai_content_marketing_audit\Plugin\views\field;
 
+use Drupal\views\Attribute\ViewsField;
 use Drupal\views\Plugin\views\field\FieldPluginBase;
 use Drupal\views\ResultRow;
 use Drupal\analyze_ai_content_marketing_audit\Service\ContentMarketingAuditStorageService;
@@ -16,6 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * @ViewsField("content_marketing_audit_classification")
  */
+#[ViewsField("content_marketing_audit_classification")]
 class ContentMarketingAuditClassification extends FieldPluginBase {
   /**
    * The content marketing audit storage service.
